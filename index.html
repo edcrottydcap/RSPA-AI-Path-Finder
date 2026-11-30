@@ -5,23 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Bump when the curriculum or behavior changes; the WordPress plugin's
      settings screen displays both values. -->
-<meta name="rspa-pathfinder-version" content="1.5.1">
+<meta name="rspa-pathfinder-version" content="1.5.2">
 <meta name="rspa-pathfinder-content-date" content="2026-11-20">
 <meta name="description" content="RSPA AI Path Finder — a 60-second placement quiz that prints your personalized AI curriculum from the RSPA AI Resource Hub.">
 
-<!-- Open Graph / social cards. Once the quiz has its final public URL, update og:url below.
-     Image: the Find Your AI Learning Path icon from the RSPA hub card (800x800). -->
+<!-- Open Graph / social cards. og:url is the quiz's public address: switch it to
+     https://pathfinder.gorspa.org/ once that domain is live.
+     Image: assets/share-card.png (1200x627), rendered from assets/share-card.html. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RSPA AI Resource Hub">
 <meta property="og:title" content="RSPA AI Path Finder">
 <meta property="og:description" content="Six quick questions place you on an AI 101–301 curriculum path for the retail IT channel — printed as a shareable receipt. Free, 60 seconds, no signup.">
-<meta property="og:url" content="https://www.gorspa.org/ai-resource-hub/">
-<meta property="og:image" content="https://www.gorspa.org/wp-content/uploads/Find-AI-Path-Icon-800w.png">
-<meta property="og:image:width" content="800">
-<meta property="og:image:height" content="800">
-<meta property="og:image:alt" content="RSPA AI Path Finder icon: a compass pin with branching paths">
-<meta name="twitter:image" content="https://www.gorspa.org/wp-content/uploads/Find-AI-Path-Icon-800w.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://edcrottydcap.github.io/RSPA-AI-Path-Finder/">
+<meta property="og:image" content="https://edcrottydcap.github.io/RSPA-AI-Path-Finder/assets/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="RSPA AI Path Finder: Find your AI path. Six quick questions, a personalized AI 101–301 curriculum printed as a receipt.">
+<meta name="twitter:image" content="https://edcrottydcap.github.io/RSPA-AI-Path-Finder/assets/share-card.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RSPA AI Path Finder">
 <meta name="twitter:description" content="Find your AI path: a 60-second placement quiz from the RSPA AI Resource Hub.">
 <title>RSPA AI Path Finder</title>
@@ -440,7 +441,10 @@
   var HUB = "https://www.gorspa.org/";
   /* Where LinkedIn / email shares send people. For now this is the AI Resource
      Hub; once the quiz has its own public URL, point this at the quiz instead. */
-  var SHARE_TARGET = CFG.shareTarget || HUB + "ai-resource-hub/";
+  /* Shares link to a gorspa.org address only: the quiz itself when it is served
+     from gorspa.org (pathfinder.gorspa.org, or the plugin), otherwise the hub page. */
+  var ON_RSPA = /(^|\.)gorspa\.org$/i.test(location.hostname);
+  var SHARE_TARGET = CFG.shareTarget || (ON_RSPA ? location.origin + location.pathname : HUB + "ai-resource-hub/");
   /* Optional response counter: set to an endpoint URL (Formspree, Google Apps
      Script, etc.) to receive one anonymous POST per completed quiz:
      {level, track, role, ts}. Leave "" to disable — the widget is zero-backend. */

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.2 — 2026-11-30
+
+- **Share card.** A 1200×627 RSPA-branded card (`assets/share-card.png`, rendered from `assets/share-card.html`) for LinkedIn and other link previews, with large-image cards.
+- **Shares only link to gorspa.org.** Served from gorspa.org (`pathfinder.gorspa.org` or the plugin), LinkedIn and email shares link to the quiz itself. Anywhere else, including the GitHub Pages copy, they link to the AI Resource Hub as before.
+
 ## 1.5.1 — 2026-11-24
 
 - **Hardening:** links built from settings or saved progress (receipt lines, the reward button, the floating button's path) now accept only web and email addresses, never `javascript:` or `data:` URLs.
