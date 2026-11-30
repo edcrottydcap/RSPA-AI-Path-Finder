@@ -25,6 +25,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "index.html");
 const PLUGIN = join(ROOT, "wordpress-plugin", "rspa-ai-path-finder");
 const COPY = join(PLUGIN, "app", "path-finder.html");
+const CARD = join(ROOT, "assets", "share-card.png");
+const CARD_COPY = join(PLUGIN, "assets", "share-card.png");
 const DIST = join(ROOT, "dist");
 const ZIP = join(DIST, "rspa-ai-path-finder.zip");
 
@@ -32,7 +34,9 @@ const src = await readFile(SRC, "utf8");
 const current = await readFile(COPY, "utf8").catch(() => "");
 
 if (process.argv.includes("--check")) {
-  if (src !== current) {
+  const card = await readFile(CARD);
+  const cardCopy = await readFile(CARD_COPY).catch(() => Buffer.alloc(0));
+  if (src !== current || !card.equals(cardCopy)) {
     console.error("Plugin copy is out of date. Run: node scripts/build-plugin.mjs");
     process.exit(1);
   }
@@ -62,6 +66,8 @@ if (version) {
 await mkdir(dirname(COPY), { recursive: true });
 await writeFile(COPY, src);
 console.log(`Copied index.html → ${COPY.replace(ROOT + "/", "")}`);
+await writeFile(CARD_COPY, await readFile(CARD));
+console.log(`Copied assets/share-card.png → ${CARD_COPY.replace(ROOT + "/", "")}`);
 
 await mkdir(DIST, { recursive: true });
 await rm(ZIP, { force: true });

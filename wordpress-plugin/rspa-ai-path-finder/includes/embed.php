@@ -285,9 +285,20 @@ function rspa_apf_launcher_here() {
 	if ( is_admin() || ! rspa_apf_setting( 'launcher' ) || get_query_var( 'rspa_apf' ) ) {
 		return false;
 	}
+	return rspa_apf_request_matches( rspa_apf_setting( 'launcher_pages' ) );
+}
+
+/**
+ * Is the page being viewed in a list of page addresses (one per line, full
+ * URLs or paths, * for every page)?
+ *
+ * @param string $list Page addresses.
+ * @return bool
+ */
+function rspa_apf_request_matches( $list ) {
 	global $wp;
 	$here  = trim( (string) ( $wp->request ?? '' ), '/' );
-	$paths = preg_split( '/[\r\n,]+/', rspa_apf_setting( 'launcher_pages' ) );
+	$paths = preg_split( '/[\r\n,]+/', (string) $list );
 	foreach ( $paths as $path ) {
 		$path = trim( wp_parse_url( trim( $path ), PHP_URL_PATH ) ?? '', '/' );
 		if ( '*' === trim( $path ) || ( '' !== $path && $path === $here ) ) {

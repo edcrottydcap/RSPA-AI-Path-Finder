@@ -137,11 +137,16 @@ function rspa_apf_serve() {
 		$head .= '<meta name="robots" content="noindex">' . "\n";
 	}
 	$html = preg_replace( '/<meta property="og:url" content="[^"]*">/', '<meta property="og:url" content="' . esc_url( $quiz_url ) . '">', $html, 1 );
-	$og_image = rspa_apf_setting( 'og_image' );
-	if ( $og_image ) {
-		$html = preg_replace( '/<meta property="og:image" content="[^"]*">/', '<meta property="og:image" content="' . esc_url( $og_image ) . '">', $html, 1 );
-		$html = str_replace( '<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">', $html );
+	// Share card: the Social card image setting, or the RSPA card bundled with the plugin,
+	// served from this site. LinkedIn, Facebook, iMessage, Slack and Teams read og:image; X reads twitter:image.
+	$card = rspa_apf_share_image_url();
+	$html = preg_replace( '/<meta property="og:image" content="[^"]*">/', '<meta property="og:image" content="' . esc_url( $card ) . '">', $html, 1 );
+	$html = preg_replace( '/<meta name="twitter:image" content="[^"]*">/', '<meta name="twitter:image" content="' . esc_url( $card ) . '">', $html, 1 );
+	if ( rspa_apf_setting( 'og_image' ) ) {
+		// A custom image's size is unknown, so don't claim the bundled card's 1200x627.
+		$html = preg_replace( '/<meta property="og:image:(width|height)" content="[^"]*">\n?/', '', $html );
 	}
+	$html = str_replace( '<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">', $html );
 	$html = str_replace( '</head>', $head . '</head>', $html );
 
 	status_header( 200 );

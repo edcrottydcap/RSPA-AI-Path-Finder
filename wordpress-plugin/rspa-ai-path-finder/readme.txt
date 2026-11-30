@@ -4,7 +4,7 @@ Tags: quiz, ai, education, block, shortcode
 Requires at least: 6.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.2
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,10 @@ No. The receipt's checkmarks (which resources a visitor has opened) are saved in
 The curriculum lives in the quiz file. A new plugin version is released from the GitHub repository when the RSPA AI Resource Hub changes; upload it over the old one (Plugins → Add New → Upload → Replace current with uploaded).
 
 == Changelog ==
+
+= 1.6.0 =
+* The RSPA share card ships with the plugin and is the quiz page's default link-preview image (og:image and twitter:image).
+* New, off by default: Share image on hub pages, for pages with no share image of their own. Works with Yoast SEO.
 
 = 1.5.2 =
 * RSPA-branded 1200x627 share card for link previews.

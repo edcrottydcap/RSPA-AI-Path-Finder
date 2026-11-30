@@ -110,12 +110,22 @@ Take the quiz once on a computer and once on a phone, from a private window.
 | Shares send people to | Target of the quiz's LinkedIn and email buttons | The quiz page |
 | Response counter | Optional endpoint (Formspree, Google Apps Script). Each finished quiz POSTs `{level, track, role, ts}`; nothing personal | Off |
 | Coupon code | Printed on every receipt: the resources' total value, then this code takes 100% off | `PATHFINDER` |
-| Social card image | 1200×630 image for LinkedIn/Teams/Facebook link previews | RSPA logo |
+| Social card image | 1200×630 image for link previews on LinkedIn, Facebook, iMessage, Slack, Teams, and X | The RSPA *Find your AI path* card that ships with the plugin |
+| Share image on hub pages | Uses the social card image on listed pages that have no share image of their own; see below | Off · AI hub pages pre-filled |
 | Floating button | On/off, which pages, wording, position (5 choices) | Off · AI hub pages pre-filled · bottom right |
 | Progress tracker | After the quiz, the floating button shows the visitor's path and ticks off visited pages | On |
 | RSPA reward | A real discount code that unlocks as a tear-off coupon; see below | Off |
 
 The page also shows the widget version, the curriculum date, copy-ready shortcodes, and a live preview (preview runs are never counted).
+
+## Share images (link previews)
+
+When someone posts a link on LinkedIn, Facebook, iMessage, Slack, Teams, or X, the preview picture comes from the page's share tags.
+
+- **The quiz page** always has them: the *Find your AI path* card that ships with the plugin (served from your own site), or your **Social card image**.
+- **Hub pages** need their own. A page with none gets whatever picture the network finds first, which on gorspa.org was a sponsor logo. Tick **Share image on hub pages** to give the listed pages the card. A page's own image always wins: a Yoast SEO social image, a featured image, or an image in the page content. The plugin then adds nothing.
+
+With Yoast SEO active, the plugin hands the image to Yoast, so there's still one set of tags. Without Yoast, the plugin prints `og:image` and `twitter:image` itself. LinkedIn caches previews for about a week; to refresh one sooner, paste the address into LinkedIn's Post Inspector.
 
 ## RSPA reward (discount code)
 

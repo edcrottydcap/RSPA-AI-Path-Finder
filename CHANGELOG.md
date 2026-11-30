@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.0 — 2026-11-30
+
+WordPress plugin:
+
+- **The share card ships with the plugin** and is served from the site itself. The quiz page uses it by default, for both `og:image` and `twitter:image`. A custom **Social card image** now sets both too (it previously left X with the bundled image).
+- **New setting: Share image on hub pages** (off by default). Listed pages with no share image of their own get the card in link previews. A page's own image (Yoast social image, featured image, or an image in the content) always wins. Works with Yoast SEO (hands the image to Yoast) and without it (prints the tags itself).
+- Tested on a local WordPress with Yoast SEO 28.9 active and inactive: 35 checks, covering the setting off and on, pages with and without their own images, unlisted pages, custom images, the floating button, and every quiz URL.
+
 ## 1.5.2 — 2026-11-30
 
 - **Share card.** A 1200×627 RSPA-branded card (`assets/share-card.png`, rendered from `assets/share-card.html`) for LinkedIn and other link previews, with large-image cards.

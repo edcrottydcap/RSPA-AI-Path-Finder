@@ -40,7 +40,20 @@ function rspa_apf_defaults() {
 		'reward_unlock'     => 'complete',
 		'reward_count'      => '3',
 		'launcher_pages'    => implode( "\n", rspa_apf_hub_paths() ),
+		'share_hub'         => '',
+		'share_pages'       => implode( "\n", rspa_apf_hub_paths() ),
 	);
+}
+
+/**
+ * The share card image: the Social card image setting, or the RSPA card bundled
+ * with the plugin (assets/share-card.png, 1200x627).
+ *
+ * @return string
+ */
+function rspa_apf_share_image_url() {
+	$custom = rspa_apf_setting( 'og_image' );
+	return $custom ? $custom : RSPA_APF_URL . 'assets/share-card.png';
 }
 
 /**
@@ -163,6 +176,11 @@ function rspa_apf_sanitize( $in ) {
 	$out['reward_cta']        = isset( $in['reward_cta'] ) ? sanitize_text_field( $in['reward_cta'] ) : '';
 	$out['reward_unlock']     = ( isset( $in['reward_unlock'] ) && in_array( $in['reward_unlock'], array( 'receipt', 'count', 'complete' ), true ) ) ? $in['reward_unlock'] : 'complete';
 	$out['reward_count']      = (string) max( 1, min( 10, absint( $in['reward_count'] ?? 3 ) ) );
+	$out['share_hub']         = empty( $in['share_hub'] ) ? '' : '1';
+	if ( isset( $in['share_pages'] ) ) {
+		$lines              = array_filter( array_map( 'trim', preg_split( '/[\r\n,]+/', (string) $in['share_pages'] ) ) );
+		$out['share_pages'] = implode( "\n", array_map( 'sanitize_text_field', $lines ) );
+	}
 	if ( isset( $in['launcher_pages'] ) ) {
 		$lines                 = array_filter( array_map( 'trim', preg_split( '/[\r\n,]+/', (string) $in['launcher_pages'] ) ) );
 		$out['launcher_pages'] = implode( "\n", array_map( 'sanitize_text_field', $lines ) );
@@ -357,7 +375,15 @@ function rspa_apf_settings_page() {
 					<th scope="row"><label for="rspa-apf-og"><?php esc_html_e( 'Social card image (optional)', 'rspa-ai-path-finder' ); ?></label></th>
 					<td>
 						<input id="rspa-apf-og" type="url" class="regular-text" name="<?php echo esc_attr( $name ); ?>[og_image]" value="<?php echo esc_attr( $opts['og_image'] ); ?>" placeholder="https://www.gorspa.org/wp-content/uploads/…png">
-						<p class="description"><?php esc_html_e( 'A 1200×630 PNG or JPG from the Media Library, shown when the quiz link is posted on LinkedIn, Facebook, or Teams. Blank uses the RSPA logo.', 'rspa-ai-path-finder' ); ?></p>
+						<p class="description"><?php esc_html_e( 'A 1200×630 PNG or JPG from the Media Library, shown when the quiz link is posted on LinkedIn, Facebook, iMessage, Slack, Teams, or X. Blank uses the RSPA "Find your AI path" card that comes with the plugin.', 'rspa-ai-path-finder' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Share image on hub pages', 'rspa-ai-path-finder' ); ?></th>
+					<td>
+						<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[share_hub]" value="1" <?php checked( $opts['share_hub'], '1' ); ?>> <?php esc_html_e( 'Use the social card image on the pages below when they have no share image of their own', 'rspa-ai-path-finder' ); ?></label>
+						<p><textarea name="<?php echo esc_attr( $name ); ?>[share_pages]" rows="5" class="large-text code" style="max-width:520px" aria-label="<?php esc_attr_e( 'Pages that get the share image', 'rspa-ai-path-finder' ); ?>"><?php echo esc_textarea( $opts['share_pages'] ); ?></textarea></p>
+						<p class="description"><?php esc_html_e( 'Off by default. Fixes link previews that show the wrong picture when a hub page is shared. A page\'s own share image (set in Yoast SEO or as its featured image) always wins. One page address per line.', 'rspa-ai-path-finder' ); ?></p>
 					</td>
 				</tr>
 			</table>
