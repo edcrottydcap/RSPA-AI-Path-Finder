@@ -68,7 +68,7 @@ function normalize(u) {
     const url = new URL(u);
     url.hash = ""; url.search = "";
     let s = url.toString();
-    if (!/\.(pdf|docx?|pptx?)$/.test(s) && !s.endsWith("/")) s += "/";
+    if (!/\.(pdf|docx?|pptx?|png|jpe?g|gif|svg|webp)$/i.test(s) && !s.endsWith("/")) s += "/";
     return s.replace("://gorspa.org", "://www.gorspa.org");
   } catch { return null; }
 }
@@ -98,7 +98,8 @@ for (const m of html.matchAll(/HUB\s*\+\s*"([^"]+)"/g)) {
   const n = normalize("https://www.gorspa.org/" + m[1]);
   if (n) used.add(n);
 }
-used.delete(normalize("https://www.gorspa.org/wp-content/uploads/logo-color.svg")); // asset, not curriculum
+// assets (logo, icon), not curriculum
+for (const a of ["logo-color.svg", "Find-AI-Path-Icon-800w-150x150.png"]) used.delete(normalize("https://www.gorspa.org/wp-content/uploads/" + a));
 // Google Drive downloads (Inspire decks are hosted there and linked from the hub)
 const drive = new Set();
 for (const m of html.matchAll(/https:\/\/drive\.google\.com\/[^\s"'<>\\]+/g)) drive.add(m[0].replace(/&amp;/g, "&"));
